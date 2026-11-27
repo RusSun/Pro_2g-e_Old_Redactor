@@ -1,0 +1,12 @@
+function MoveSize(dummy:pointer;var Msg: tagMSG;var Rslt: Integer): Boolean;
+begin
+      Result := False;
+    if (Msg.message = WM_MOVE) or (Msg.message = WM_SIZE) then begin
+                               GetWindowRect(EditQst.Handle, SavedPos);
+                                                      IsSaved := true;
+                                                             end;
+end;
+EditQst.OnMessage:=TOnMessage(MakeMethod(nil,@MoveSize));
+
+IsSaved,IsSaved2:boolean;
+SavedPos,SavedPos2: TRect;

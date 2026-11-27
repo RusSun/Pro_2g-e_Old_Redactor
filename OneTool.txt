@@ -1,0 +1,53 @@
+ OneTool := NewToolbar( Panel_Include,caNone, [tboFlat],0, [ '' ], [ 0] ).SetPosition(196,18).SetSize(16,16 );
+ OneTool.TBAddBitmap( LoadMappedBitmapEx( OneTool , hInstance, 'OneTool', [ clFuchsia, Color2RGB( clBtnFace ) ] ) );
+ OneTool.TBBtnImgWidth := 16;
+ //OneTool.Color:=clLime;
+ OneTool.TBAssignEvents( 0, [ TOnToolbarButtonClick(MakeMethod(nil,@OneToolButton1Click)) ] );
+
+procedure OneToolButton1Click(Sender: PControl; BtnID: Integer);
+begin
+   DataWasFixed := not DataWasFixed;
+   case DataWasFixed of
+     true:
+               Begin //true
+               OneTool.TBButtonImage[0] := 1;
+
+              EditFrom.Perform(EM_SETREADONLY, 1, 0);
+              EditFrom.Style := EditFrom.Style or ES_READONLY; // Рефреш стилей
+              EditTo.Perform(EM_SETREADONLY, 1, 0);
+              EditTo.Style := EditTo.Style and (not ES_READONLY); // Рефреш стилей
+            //  Edit1Box.Text := 'Read only';
+
+               End;
+     false:
+             Begin //false
+          OneTool.TBButtonImage[0] := 0;
+
+            EditFrom.Perform(EM_SETREADONLY, 0, 0);
+            EditFrom.Style := EditFrom.Style and (not ES_READONLY); // Рефреш стилей
+            EditTo.Perform(EM_SETREADONLY, 0, 0);
+            EditTo.Style := EditTo.Style and (not ES_READONLY); // Рефреш стилей
+            //Edit1Box.Text := 'Editable';
+
+              End;
+   end;
+   EditFromText := EditFrom.Text;
+   EditToText   := EditTo.Text;
+end;
+
+//================================================================================
+procedure EditBox1Char(DummySelf, Sender: PControl ; var Key: Char;
+  Shift: DWORD);
+begin
+if key=#13 then
+ begin
+    if Tst_Name.Text<> '' then
+   Label_Txt.Caption:=Tst_Name.Text;
+ end;
+end;
+
+  Tst_Name := NewEditBox( Panel_For_btn, [  ] ).SetAlign ( caClient );
+   Tst_Name.OnChar:=TOnChar(MakeMethod(nil,@EditBox1Char));
+  // Tst_Name.OnKeyDown:=TOnkey(MakeMethod(nil,@EditBox1KeyDown));
+   //  Tst_Name.Text := 'Имя теста';
+   Tst_Name.Color := TColor(clWindow);

@@ -1,0 +1,14 @@
+procedure QRezClose(DummySelf,Sender: PControl;  var Accept: Boolean);
+begin
+ QuestionList.Free;
+ QRez.ModalResult := -1;
+
+
+end;QRez.OnClose:=TOnEventAccept(MakeMethod(nil,@QRezClose));
+Toolbar1 := NewToolbar( Form, caTop, [], 0, [ '', '', '', '', '', '', '' ], [ 0 ] ).SetAlign ( caTop );
+Toolbar1.TBBtnImgWidth := 17;
+Toolbar1.TBAddBitmap( LoadMappedBitmapEx( Toolbar1, hInstance, 'FORM1_TBBMP5000', [ clFuchsia, Color2RGB( clBtnFace ) ] ) );
+//Toolbar1 := NewToolbar( form, caTop, [tboFlat], 0, [ '', '', '', '-', '', '-', '', '', '-', '' ], [ 0, 1, 2, -2, 3, -2,4, 5, -2, 6] ).SetAlign ( caTop );
+E:\программирование на кол\Копия Редактор4_1_2
+
+ if QuestionTreeView.TVSelected=0 then exit;

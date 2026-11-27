@@ -1,0 +1,8 @@
+procedure TForm1.Toolbar1MouseDblClk(Sender: PControl;
+  var Mouse: TMouseEventData);
+begin
+Msgok('DblClick')
+end;
+
+ Result.Toolbar1.OnMouseDblClk := Result.Toolbar1MouseDblClk;
+OnMouse

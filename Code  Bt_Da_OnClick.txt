@@ -1,0 +1,87 @@
+procedure Bt_Da_OnClick;
+
+var Q_from:integer;   //начальный номер вопроса
+    Q_To:integer;    //конечный номер вопроса
+    //Q_count:integer;  //общее клоичество вопросов
+    //как разность конечный-начальный вопрос
+    SecondList:pList; //Ќовый список сопросов с ответами,
+    // который будет добавлен в открытый дл€ добавлени€ тест
+    //¬се дл€ чтени€ вопросов
+     fs:PStream;
+     i:integer; //дл€ итерации вопросов
+     Count:integer; //количество вопросов в билете
+     Str:String[5];
+     NewQuest:PQuestion;
+     num:integer; //дл€ нумерации вопросов
+begin //msgok(' в процессе ')
+//------------------------------------------
+//
+FormGetFromTo.Caption:='ƒобавление вопросов из другого теста';
+
+Q_from:= Str2Int( EditFrom.Text );
+Q_To:= Str2Int( EditTo.Text );
+if Q_from<=Q_To then
+begin
+ num:=1;//!
+ SecondList:= NewList;
+
+  fs:=NewReadFileStream( Dialog.Filename );
+ try
+ fs.Seek( 0, spBegin );
+ fs.read(Str, SizeOf(Str));
+if Str='“ест' then
+  begin
+ fs.Read(Count, sizeof(Count));
+ fs.Read(ProjectName, sizeof(ProjectName));
+  //QRez.Caption:=ProjectName;
+    //«апустить цикл чтени€ вопросов
+    for i:=0 to Count-1 do
+     begin
+      //—оздаю новую структуру в пам€ти дл€ вопроса
+      NewQuest:=New(PQuestion);
+      //„итаю структуру
+      fs.Read(NewQuest^, sizeof(TQuestion));
+        //showmessage(int2str(k));
+   NewQuest.Name:=(int2str(num)+GetText(NewQuest.Name));//showmessage(NewQuest.Name);
+      //ƒобавл€ю структуру в контейнер
+      SecondList.Add(NewQuest); num:=num+1;
+
+ {     //—оздаю новый элемент в дереве
+ with QuestionTreeView^ do begin
+ j:=TVInsert( 0, 0,NewQuest.Name);
+
+ TVItemData[j]:=NewQuest;
+  Font.FontStyle:=[fsunderline];
+                           end;  }
+     end;
+  end;
+   finally
+    //«акрываю файл
+    fs.Free;
+ end;//end of Finally
+
+  for i:=Q_from to Q_To do begin
+  QuestionList.Add( PQuestion(QuestionList.Items[i]));
+
+   with QuestionTreeView^ do begin
+   j:=TVInsert( 0, 0,PQuestion(QuestionList.Items[QuestionList.Count-1]).Name);
+   TVItemData[j]:=PQuestion(QuestionList.Items[QuestionList.Count-1]);
+  Font.FontStyle:=[fsunderline];
+                              end;
+                            end;
+  SecondList.Free
+end
+else
+begin
+FormGetFromTo.Caption:='Ќачальный номер вопроса >  онечного номера вопроса';
+exit
+end;
+//=============================================
+// msgok( 'ƒобавл€ем вопросы из теста '+#13#10+
+// 'Q_from = '+Int2Str(Q_from)+#13#10+
+// 'Q_To = '+Int2Str(Q_To)+#13#10+
+// '¬сего вопросов = '+Int2Str(Q_count) )
+ //--------------------------------------------
+
+
+end;

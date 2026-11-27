@@ -1,0 +1,7 @@
+fs.Write(QuestionList.Items[i]^, sizeof(TQuestion));
+
+ NewQuest:=New(PQuestion);
+      //Читаю структуру
+      fs.Read(NewQuest^, sizeof(TQuestion));
+
+12345678900000000р                                         ссмььбиьитьь ти бюлоюбю.л

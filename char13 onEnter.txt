@@ -1,0 +1,14 @@
+editbox1.OnChar:=TOnChar(MakeMethod(nil,@EditBox_Enter));
+
+//Создание нового теста OnEnter !
+procedure EditBox_Enter(DummySelf, Sender: PControl ; var Key: Char;
+  Shift: DWORD);
+begin
+if key=#13 then
+ begin
+    if EditBox1.text<> '' then exit;
+   ProjectName:=EditBox1.Text; NewWizard.Hide;
+QRezchildform(Sender);
+NewWizard.ModalResult := -1;
+ end;
+end;

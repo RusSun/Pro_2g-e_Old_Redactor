@@ -1,0 +1,30 @@
+Доброе время суток.
+Отдохнул один день. Отказался от старого варианта.
+Посмотрел новый. И всё пошло как надо.
+...
+var
+IsSaved:boolean;SavedPos: TRect;
+...
+function WndProcActiv(Sender: PControl; var M: TMsg; var Rslt: Integer ): Boolean;
+begin
+  Result:=false;
+  if M.message =WM_NCMOUSEMOVE then
+  begin
+    Result:=true;
+    if Bool(M.wParam) then  begin
+       GetWindowRect(EditQst.Handle, SavedPos);
+              IsSaved := true;
+                            end;
+
+  end;
+end;
+...
+if not IsSaved then
+EditQst:=NewForm(QRez,'Редактирование вопроса').SetSize( 496,305  ).SetPosition( 327, 248 ) else
+EditQst:=NewForm(QRez,'Редактирование вопроса').SetSize(SavedPos.Right - SavedPos.Left, SavedPos.Bottom - SavedPos.Top).SetPosition( SavedPos.Left, SavedPos.Top );
+...
+EditQst.AttachProc(@WndProcActiv);
+...
+formResize(Sender);//если размеры изменятся, то и содержимое тоже
+...
+Всем Спасибо, тема закрыта
