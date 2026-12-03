@@ -10,6 +10,35 @@ BHV‑Petersburg, 2007
 Page 834. Test Editor. Chapter 25, as well as a tester to use these tests.
 In turn, I asked for permission to publish the editor and tester with my changes.
 -------------------------------------------------------------------------------
+Author’s response from the email.
+#------------------------------------------------------------------------------
+Mikhail Flenov, September 21, 2021, 21:32
+"Hello
+
+Thank you for your feedback. I haven’t imposed any licenses on the code, so you can use it without any problems, even without crediting me as the author. 
+
+Good luck
+Mikhail Flenov
+#------------------------------------------------------------------------------
+
+September 21, 2026, 16:37. I wrote to the author again to ask him to post the modified code on GitHub.
+There was no response.
+
+But still, there is an author, and he is a real person. I just expanded the functionality and added some convenience features.
+
+ That is, various font settings, saving statistics — I’ll be working on the full list.
+
+Another advantage is that the image files for the test are displayed together with the editor.
+
+Also, this summer, I created two standalone tests (for orienteering) based on a paper tester... to supplement the information.
+
+So, the “Nov-red” editor.
+It’s just a new shell and a modified user interaction interface.
+That is, the main idea remains with the author, even though he wrote this letter.
+I still believe that in the case of a donation — and that’s exactly what this is, and the publication should be available to any users — it served as the idea for creating a repository on GitHub.
+I thought about it for a long time, wrote the letter back in the distant 2021, and the decision to create the export and the repository matured this summer, in 2026.
+#^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Let’s get started.
 
 What is the project useful for?
 
