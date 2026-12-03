@@ -31,7 +31,7 @@ But still, there is an author, and he is a real person. I just expanded the func
 Also, this summer, I created two standalone tests (for orienteering) based on a paper tester... to supplement the information.
 
 So, the “Old_Redactor” editor.
-It’s just a new shell and a modified user interaction interface.
+It’s a old user interface like at book "The Delphi Bible".
 That is, the main idea remains with the author, even though he wrote this letter.
 I still believe that in the case of a donation — and that’s exactly what this is, and the publication should be available to any users — it served as the idea for creating a repository on GitHub.
 I thought about it for a long time, wrote the letter back in the distant 2021, and the decision to create the export and the repository matured this summer, in 2026.
