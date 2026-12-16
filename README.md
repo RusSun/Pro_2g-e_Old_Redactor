@@ -38,6 +38,14 @@ I thought about it for a long time, wrote the letter back in the distant 2021, a
 #^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 Let’s get started.
 
+#help
+You can get help via email at famrus@mail.ru. 
+My help - depends on what we’re talking about — it’s up to me to decide.
+I’ll do my best to help you. (within the scope of this topic)
+
+#Who supports the project? 
+I do it on my own from time to time. But not constantly.
+
 What is the project useful for?
 
 "Everyone decides for themselves." - Everyone finds meaning on their own.
