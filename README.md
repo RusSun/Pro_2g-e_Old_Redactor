@@ -46,6 +46,9 @@ I’ll do my best to help you. (within the scope of this topic)
 #Who supports the project? 
 I do it on my own from time to time. But not constantly.
 
+#No AI used.
+This project is a manual effort.
+
 What is the project useful for?
 
 "Everyone decides for themselves." - Everyone finds meaning on their own.
