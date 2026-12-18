@@ -57,6 +57,7 @@ Briefly# Old_editor: The classic version has a more familiar interface.
 Also, you can freely create and edit tests.
 Briefly# Test Merger: The goal is to merge tests. (Turn several into one).
 
+https://github.com/RusSun/Ruslan/blob/main/README.md
 #Key Objects Library Autor: vl-kladov
 https://sourceforge.net/u/vl-kladov/profile/
 #sources:
